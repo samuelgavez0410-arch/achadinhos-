@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Achadinhos Shopee</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* ===== TEMA ===== */
+body {
+  background: #f2f2f2;
+  transition: 0.3s;
+}
+
+.dark {
+  background: #121212;
+  color: white;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(135deg, #ff6a00, #ff9f00);
+  color: white;
+  padding: 30px;
+  text-align: center;
+  position: relative;
+}
+
+#darkBtn {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ===== PESQUISA ===== */
+.search-box {
+  display: flex;
+  justify-content: center;
+  padding: 15px;
+  background: white;
+}
+
+.search-box input {
+  width: 300px;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+/* ===== FILTROS ===== */
+.filters {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding: 15px;
+  flex-wrap: wrap;
+}
+
+.filters button, .filters select {
+  padding: 8px 15px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===== PRODUTOS ===== */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  animation: fadeUp 0.5s ease;
+}
+
+.dark .card {
+  background: #1e1e1e;
+}
+
+@keyframes fadeUp {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.stars {
+  color: #ffc107;
+  margin: 5px 0;
+}
+
+.card span {
+  display: block;
+  color: #ff6a00;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.card a {
+  display: inline-block;
+  padding: 8px 15px;
+  background: #ff6a00;
+  color: white;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:600px){
+  header h1 {font-size: 22px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🔥 Achadinhos Shopee</h1>
+  <p>Produtos baratos que valem a pena</p>
+  <button id="darkBtn">🌙</button>
+</header>
+
+<div class="search-box">
+  <input type="text" id="search" placeholder="Pesquisar produto...">
+</div>
+
+<div class="filters">
+  <button onclick="filterCategory('all')">Todos</button>
+  <button onclick="filterCategory('eletronicos')">Eletrônicos</button>
+  <button onclick="filterCategory('casa')">Casa</button>
+
+  <select id="priceFilter">
+    <option value="all">Todos os preços</option>
+    <option value="30">Até R$30</option>
+    <option value="60">Até R$60</option>
+    <option value="100">Até R$100</option>
+  </select>
+</div>
+
+<main class="container">
+
+  <div class="card" data-name="fone bluetooth" data-price="22" data-category="eletronicos">
+    <img src="https://down-br.img.susercontent.com/file/sg-11134201-7rd6b-lty3gc4baxnd47@resize_w450_nl.webp">
+    <h3>Fone Bluetooth</h3>
+    <div class="stars">★★★★☆</div>
+    <span>R$ 22,66</span>
+    <a class="buy-btn" href="https://shopee.com.br/13-TWS-Sem-Fio-Bluetooth-5.0-Air-Pro-3-Fone-De-Ouvido-Esportivo-Com-Microfone-MING-i.526625785.19896885709?extraParams=%7B%22display_model_id%22%3A159778434304%2C%22model_selection_logic%22%3A3%7D&sp_atk=3919d053-92fa-432f-a80b-6058777aa440&xptdk=3919d053-92fa-432f-a80b-6058777aa440"target="_blank">
+    🛒 Comprar</a>
+   </div>
+
+  <div class="card" data-name="luminaria led" data-price="30,99" data-category="casa">
+    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lxjiwq6qv6vm65@resize_w450_nl.webp">
+    <h3>Luminária LED</h3>
+    <div class="stars">★★★★★</div>
+    <span>R$ 30,99</span>
+    <a class="buy-btn" href="https://shopee.com.br/Lumin%C3%A1ria-De-Led-Sobrepor-Bast%C3%A3o-Recarreg%C3%A1vel-Sem-Fio-Com-Suporte-Magn%C3%A9tico-E-Touch-i.1167899188.21499303226?extraParams=%7B%22display_model_id%22%3A199179850816%2C%22model_selection_logic%22%3A3%7D&sp_atk=ffb6a73e-2efe-4e0e-ab69-256fa7834789&xptdk=ffb6a73e-2efe-4e0e-ab69-256fa7834789"target="_blank">
+    🛒 Comprar</a>
+  </div>
+
+    <div class="card" data-name="Conjunto De Pincéis De Maquiagem " data-price="14" data-category="casa">
+    <img src="https://down-br.img.susercontent.com/file/cn-11134207-820l4-mipnabrnwf7of3.webp">
+    <h3>Conjunto De Pincéis De Maquiagem</h3>
+    <div class="stars">★★★★★</div>
+    <span>R$ 14,37</span>
+    <a class="buy-btn" href="https://shopee.com.br/Conjunto-De-Pinc%C3%A9is-De-Maquiagem-Macios-De-13-Unidades-Presente-Port%C3%A1til-De-Feriado-Para-Viagem-Mulheres-i.1006215031.26219022268?extraParams=%7B%22display_model_id%22%3A247136830104%2C%22model_selection_logic%22%3A3%7D">
+    🛒 Comprar</a>
+  </div>
+
+     <div class="card" data-name="Organizador de Cosméticos Acrilico 4/5 Gavetas Maquiagem" data-price="31" data-category="casa">
+     <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdc7mj5tfb41b6@resize_w450_nl.webp">
+     <h3>Organizador de Cosméticos Acrilico 4/5 Gavetas Maquiagem</h3>
+     <div class="stars">★★★★★</div>
+     <span>R$ 31,80</span>
+     <a class="buy-btn" href="https://shopee.com.br/Organizador-de-Cosm%C3%A9ticos-Acrilico-4-5-Gavetas-Maquiagem-i.1028625564.22897548434?extraParams=%7B%22display_model_id%22%3A228775801752%2C%22model_selection_logic%22%3A3%7D">
+    🛒 Comprar
+  </a>
+</div>
+
+     <div class="card" data-name="Kit 10 Peças Bits Ponteira Dupla Philips 100mm Aço Vanádio" data-price="22" data-category="casa">
+     <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lneh4r8ppyoc40@resize_w450_nl.webp">
+     <h3>Kit 10 Peças Bits Ponteira Dupla Philips 100mm Aço Vanádio</h3>
+     <div class="stars">★★★★★</div>
+     <span>R$ 22,50</span>
+     <a class="buy-btn" href="https://shopee.com.br/Kit-10-Pe%C3%A7as-Bits-Ponteira-Dupla-Philips-100mm-A%C3%A7o-Van%C3%A1dio-Imantado-Ph2-Para-Parafusadeira-Profissional-i.1074008902.23992591419?extraParams=%7B%22display_model_id%22%3A239397434641%2C%22model_selection_logic%22%3A3%7D&sp_atk=3b28ef6b-83bc-49d5-bb5d-470638247e09&xptdk=3b28ef6b-83bc-49d5-bb5d-470638247e09">
+    🛒 Comprar
+  </a>
+</div>
+
+
+</main>
+
+<script>
+const cards = document.querySelectorAll('.card');
+
+/* PESQUISA */
+document.getElementById('search').addEventListener('keyup', e => {
+  const v = e.target.value.toLowerCase();
+  cards.forEach(c => {
+    c.style.display = c.dataset.name.includes(v) ? "block" : "none";
+  });
+});
+
+/* CATEGORIA */
+function filterCategory(cat){
+  cards.forEach(c => {
+    c.style.display = (cat === "all" || c.dataset.category === cat) ? "block" : "none";
+  });
+}
+
+/* PREÇO */
+document.getElementById('priceFilter').addEventListener('change', e => {
+  const v = e.target.value;
+  cards.forEach(c => {
+    const p = c.dataset.price;
+    c.style.display = (v === "all" || p <= v) ? "block" : "none";
+  });
+});
+
+/* MODO ESCURO */
+document.getElementById('darkBtn').onclick = () => {
+  document.body.classList.toggle('dark');
+};
+</script>
+
+</body>
+</html>
+
